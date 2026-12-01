@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Brand"; src: url("{{ font_regular }}"); font-weight: 400; }
+  @font-face { font-family: "Brand"; src: url("{{ font_bold }}"); font-weight: 700; }
+  :root {
+    --bg: {{ c.background }}; --surface: {{ c.surface }}; --primary: {{ c.primary }};
+    --accent: {{ c.accent }}; --text: {{ c.text }}; --muted: {{ c.muted }};
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; font-family: "Brand", sans-serif; }
+  .slide {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    padding: 96px 88px 120px; display: flex; flex-direction: column;
+  }
+  /* زخرفة ثابتة */
+  .slide::before {
+    content: ""; position: absolute; width: 760px; height: 760px; border-radius: 50%;
+    left: -300px; top: -300px; background: radial-gradient(circle, var(--primary) 0%, transparent 65%);
+    opacity: .16;
+  }
+  .slide::after {
+    content: ""; position: absolute; right: 0; top: 0; width: 14px; height: 100%; background: var(--primary);
+  }
+  /* الترويسة */
+  .top { display: flex; align-items: center; gap: 22px; position: relative; z-index: 1; }
+  .logo {
+    width: 76px; height: 76px; border-radius: 22px; background: var(--primary); color: var(--bg);
+    display: grid; place-items: center; font-weight: 700; font-size: 40px; overflow: hidden;
+  }
+  .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .brand { font-weight: 700; font-size: 32px; line-height: 1.2; }
+  .handle { font-size: 24px; color: var(--muted); direction: ltr; text-align: right; }
+  /* المحتوى */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+  .kicker { color: var(--primary); font-weight: 700; font-size: 34px; margin-bottom: 28px; }
+  h1 { font-weight: 700; font-size: 96px; line-height: 1.25; }
+  h1 em { font-style: normal; color: var(--primary); }
+  .sub { font-size: 40px; line-height: 1.6; color: var(--muted); margin-top: 40px; }
+  .num {
+    font-weight: 700; font-size: 150px; line-height: 1; color: var(--accent); opacity: .9; margin-bottom: 24px;
+  }
+  h2 { font-weight: 700; font-size: 72px; line-height: 1.3; margin-bottom: 36px; }
+  .text { font-size: 42px; line-height: 1.75; }
+  ul { list-style: none; margin-top: 36px; display: grid; gap: 22px; }
+  li {
+    font-size: 38px; line-height: 1.5; background: var(--surface); border-radius: 24px; padding: 24px 32px;
+    border-right: 8px solid var(--primary);
+  }
+  /* شريحة الإعلان */
+  .ad-head { font-weight: 700; font-size: 74px; line-height: 1.3; margin-bottom: 36px; }
+  .offer {
+    display: inline-block; align-self: flex-start; background: var(--accent); color: var(--bg);
+    font-weight: 700; font-size: 38px; padding: 14px 32px; border-radius: 999px; margin-bottom: 40px;
+  }
+  .price { display: flex; align-items: baseline; gap: 28px; margin-bottom: 44px; }
+  .price b { font-size: 104px; color: var(--accent); }
+  .price s { font-size: 46px; color: var(--muted); }
+  .details { display: grid; gap: 18px; margin-bottom: 52px; }
+  .row {
+    display: flex; gap: 20px; align-items: center; font-size: 36px; background: var(--surface);
+    border-radius: 22px; padding: 22px 30px;
+  }
+  .row span:first-child { color: var(--primary); font-weight: 700; min-width: 120px; }
+  .row .ltr { direction: ltr; unicode-bidi: isolate; }
+  .cta {
+    background: var(--primary); color: var(--bg); font-weight: 700; font-size: 46px; text-align: center;
+    padding: 34px; border-radius: 28px;
+  }
+  /* التذييل */
+  .foot {
+    position: absolute; bottom: 52px; right: 88px; left: 88px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 26px; color: var(--muted); z-index: 1;
+  }
+  .dots { display: flex; gap: 10px; direction: rtl; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); opacity: .35; }
+  .dots i.on { background: var(--primary); opacity: 1; width: 40px; border-radius: 8px; }
+  .swipe { color: var(--primary); font-weight: 700; }
+</style>
+</head>
+<body>
+{% for s in slides %}
+{% set idx = loop.index %}
+<section class="slide" id="slide-{{ idx }}">
+  <div class="top">
+    <div class="logo">{% if logo %}<img src="{{ logo }}">{% else %}{{ brand.name[:1] }}{% endif %}</div>
+    <div>
+      <div class="brand">{{ brand.name }}</div>
+      <div class="handle">{{ brand.handle }}</div>
+    </div>
+  </div>
+
+  <div class="body">
+  {% if s.type == "cover" %}
+    {% if s.kicker %}<div class="kicker">{{ s.kicker }}</div>{% endif %}
+    <h1>{{ s.title | highlight }}</h1>
+    {% if s.subtitle %}<p class="sub">{{ s.subtitle }}</p>{% endif %}
+
+  {% elif s.type == "content" %}
+    {% if s.number %}<div class="num">{{ s.number }}</div>{% endif %}
+    <h2>{{ s.title }}</h2>
+    {% if s.body %}<p class="text">{{ s.body }}</p>{% endif %}
+    {% if s.bullets %}<ul>{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+
+  {% elif s.type == "ad" %}
+    <div class="ad-head">{{ ad.headline }}</div>
+    {% if ad.offer %}<div class="offer">{{ ad.offer }}</div>{% endif %}
+    {% if ad.price %}<div class="price"><b>{{ ad.price }}</b>{% if ad.old_price %}<s>{{ ad.old_price }}</s>{% endif %}</div>{% endif %}
+    <div class="details">
+      {% if ad.date %}<div class="row"><span>الموعد</span><span>{{ ad.date }}</span></div>{% endif %}
+      {% if ad.phone %}<div class="row"><span>واتساب</span><span class="ltr">{{ ad.phone }}</span></div>{% endif %}
+      {% if ad.website %}<div class="row"><span>الموقع</span><span class="ltr">{{ ad.website }}</span></div>{% endif %}
+    </div>
+    {% if ad.cta %}<div class="cta">{{ ad.cta }}</div>{% endif %}
+  {% endif %}
+  </div>
+
+  <div class="foot">
+    <div class="dots">{% for _ in slides %}<i class="{{ 'on' if loop.index == idx }}"></i>{% endfor %}</div>
+    <div>{% if not loop.last %}<span class="swipe">اسحب ←</span>{% else %}{{ loop.index }}/{{ loop.length }}{% endif %}</div>
+  </div>
+</section>
+{% endfor %}
+</body>
+</html>
