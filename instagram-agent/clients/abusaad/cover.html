@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Ar"; src: url("{{ font_arabic }}"); font-weight: 200 1000; }
+  @font-face { font-family: "La"; src: url("{{ font_latin }}"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; }
+  .cover { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: {{ c.white }}; }
+
+  .photo { position: absolute; inset: 0 0 auto 0; height: 930px; background: #222; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: {{ focus }}; display: block; }
+
+  .phone {
+    position: absolute; left: 24px; top: 834px; height: 74px; padding: 0 34px 0 14px;
+    display: flex; align-items: center; gap: 16px; direction: ltr;
+    background: {{ c.green }}; border-radius: 40px; box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    color: #fff; font: 800 56px/1 "La"; letter-spacing: 1px;
+  }
+  .phone svg { width: 52px; height: 52px; flex: none; }
+
+  .divider { position: absolute; top: 930px; left: 0; right: 0; height: 8px; background: {{ c.divider }}; }
+
+  .title {
+    position: absolute; top: 938px; left: 0; right: 0; height: 168px; background: {{ c.red }};
+    display: flex; align-items: center; justify-content: center; padding: 0 34px;
+  }
+  .title span { display: inline-block; color: #fff; font: 900 86px/1.2 "Ar"; white-space: nowrap; }
+
+  .base { position: absolute; top: 1106px; left: 0; right: 0; bottom: 0; }
+  .logo { position: absolute; top: 50%; width: 132px; height: 132px; margin-top: -66px; border-radius: 50%; }
+  .logo.r { right: 26px; } .logo.l { left: 26px; }
+  .pill {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 742px; height: 100px;
+    background: {{ c.yellow }}; border-radius: 52px; display: grid; place-items: center;
+    color: #fff; font: 900 76px/1 "La"; letter-spacing: 1px; direction: ltr; white-space: nowrap;
+  }
+  .under {
+    position: absolute; top: 140px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 26px;
+    color: {{ c.red_text }}; font: 900 52px/1 "Ar";
+  }
+  .chev { width: 56px; height: 60px; flex: none; }
+</style>
+</head>
+<body>
+<section class="cover" id="cover">
+  <div class="photo"><img src="{{ photo }}"></div>
+
+  <div class="phone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+      <path d="M15 2.5a7 7 0 0 1 6.5 6.5M15 6a3.5 3.5 0 0 1 3 3"/>
+    </svg>
+    <span>{{ phone }}</span>
+  </div>
+
+  <div class="divider"></div>
+  <div class="title"><span id="title">{{ title }}</span></div>
+
+  <div class="base">
+    <img class="logo r" src="{{ logo }}">
+    <img class="logo l" src="{{ logo }}">
+    <div class="pill"><span id="label" style="display:inline-block">{{ brand_label }}</span></div>
+    <div class="under">
+      <svg class="chev" viewBox="0 0 24 26"><path d="M3 3l9 8 9-8M3 13l9 8 9-8" fill="none" stroke="{{ c.yellow }}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>{{ under_label }}</span>
+      <svg class="chev" viewBox="0 0 24 26"><path d="M3 3l9 8 9-8M3 13l9 8 9-8" fill="none" stroke="{{ c.yellow }}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+<script>
+  // تصغير النص تلقائياً إذا كان أطول من مكانه (يُستدعى بعد تحميل الخطوط)
+  window.fitText = () => {
+    const fit = (el, max, size, min) => {
+      while (el.offsetWidth > max && size > min) { size -= 2; el.style.fontSize = size + "px"; }
+    };
+    fit(document.getElementById("title"), 1080 - 68, 86, 40);
+    const pill = document.querySelector(".pill");
+    const label = document.getElementById("label");
+    fit(label, pill.clientWidth - 70, 76, 40);
+  };
+</script>
+</body>
+</html>

@@ -1,2 +1,5 @@
 __pycache__/
 .env
+# بيانات العملاء وصورهم لا تُرفع (المستودع عام)
+clients/*/posts/
+clients/*/assets/

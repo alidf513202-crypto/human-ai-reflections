@@ -1,0 +1,34 @@
+# إعدادات عميل: سوق أبو سعد
+name: "سوق أبو سعد"
+handle: "@sooqabusaad"
+logo: "assets/logo.png"          # نسبةً إلى مجلد العميل
+brand_label: "SOOQ ABUSAAD"
+under_label: "تفاصيل السيارة تحت الاعلان"
+
+colors:
+  red: "#FD3534"                 # الشريط الأحمر
+  red_text: "#E8302D"            # عبارة «تفاصيل السيارة…»
+  yellow: "#F6B03F"              # كبسولة الاسم والأسهم
+  green: "#11894E"               # كبسولة رقم البائع
+  divider: "#2E3A44"             # الخط الفاصل تحت الصورة
+  white: "#FDFDFD"
+
+fonts:                           # نسبةً إلى instagram-agent/
+  arabic: "assets/fonts/Cairo-Variable.ttf"
+  latin: "assets/fonts/Montserrat-Variable.ttf"
+
+caption:
+  brand_hashtag: "سوق_أبوسعد"
+  negotiable_text: "قابل للتفاوض"
+
+# توحيد كتابة الماركات (يُطبَّق على العنوان والكابشن والهاشتاقات)
+brand_spelling:
+  سوزاكي: سوزوكي
+  سوزكي: سوزوكي
+  تويوتا: تويوتا
+  تايوتا: تويوتا
+  نيسن: نيسان
+  هيونداي: هيونداي
+  هونداي: هيونداي
+  مرسيدس بنز: مرسيدس
+  لكزز: لكزس
